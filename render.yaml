@@ -1,0 +1,43 @@
+# One public website: Django serves dashboard and /api/v1 in this Web Service.
+# Render generates the root secret and runs all provisioning. No local server/setup commands.
+services:
+  - type: web
+    name: licensing-web
+    runtime: docker
+    plan: 1c-2g
+    region: oregon
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    preDeployCommand: python scripts/render_deploy.py
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: licensing-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: licensing-limits
+          property: connectionString
+      - key: ROOT_SECRET
+        generateValue: true
+      - key: NETWORK_MODE
+        value: 'off'
+      - key: NETWORK_OUTAGE
+        value: allow
+  - type: keyvalue
+    name: licensing-limits
+    plan: 256mb
+    region: oregon
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+databases:
+  - name: licensing-db
+    plan: 0.5c-1g
+    region: oregon
+    postgresMajorVersion: '17'
+    databaseName: licensing
+    user: licensing_migrator
+    ipAllowList: []

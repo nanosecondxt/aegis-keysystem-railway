@@ -1,0 +1,20 @@
+MESSAGES={
+    'customer_has_license':'This customer already has a license. Open that license and update its project access.',
+    'one_key_per_customer':'Generate one key for a named customer. Add more projects to the same key later.',
+    'reset_cooldown':'Device resets are still in cooldown. Check the license policy before trying again.',
+    'reset_limit':'This license has reached its device-reset allowance.',
+    'device_not_found':'There are no matching active device bindings to reset.',
+    'permission_denied':'Your account does not have permission to make this change.',
+    'revocation_permanent':'A revoked license cannot be restored. Issue a replacement if appropriate.',
+    'renewal_must_extend':'Choose an expiration later than the existing expiration.',
+    'duration_limit':'The requested expiration exceeds your workspace policy.',
+    'policy_limit':'These limits exceed your workspace policy.',
+    'reset_devices_first':'Retire the extra device bindings before reducing the device limit.',
+    'revoke_sessions_first':'Revoke the extra sessions before reducing the session limit.',
+    'idempotency_conflict':'This action was already submitted with different details. Refresh and try again.',
+    'self_change_denied':'Use Your access key to rotate your own key. Your account cannot disable or demote itself.',
+    'last_owner':'Keep at least one enabled owner in the workspace.',
+    'rate_limited':'Too many attempts. Please wait a few minutes before trying again.',
+    'rate_store_unavailable':'The service is temporarily unavailable. Please try again shortly.',
+}
+def describe(code):return MESSAGES.get(code,'The change could not be completed ('+code.replace('_',' ')+').')
